@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Демонстрационная витрина цветочной мастерской с доставкой по Покрову и Петушкам.">
+<title>Тёплый сад — цветочная мастерская</title>
+<link rel="stylesheet" href="style.css">
+<script src="store.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a></nav>
+  <a class="brand" href="#top">Тёплый сад</a>
+  <div class="tools">
+    <button id="search-toggle" aria-label="Искать в каталоге"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+    <button id="open-cart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="cart-count">0</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero botanical" aria-label="Подборка букетов" aria-roledescription="Карусель">
+    <div class="scene active bloom" aria-hidden="true">
+      <img class="peonies" src="assets/peonies-cover.png" alt="" fetchpriority="high">
+    </div>
+    <div class="scene" style="background-image:url('assets/garden.jpg')"></div>
+    <div class="scene" style="background-image:url('assets/spring.jpg')"></div>
+    <div class="wrap">
+      <div class="caption">
+        <p class="kicker">Цветы сезона</p>
+        <h1>Время <i>пионов</i></h1>
+        <p class="bloom-note">Оставьте пионам простор в вазе. Каждый бутон раскроется в своём ритме.</p>
+        <button class="feature" data-view="peonies">Выбрать букет <span aria-hidden="true">⟶</span></button>
+      </div>
+      <div class="florist-note"><h2>Совет флориста</h2><p>Чтобы пионы дольше оставались свежими, меняйте воду каждый день и держите букет в прохладе.</p></div>
+      <div class="slider">
+        <button id="prev" aria-label="Предыдущий букет">←</button>
+        <div class="track"><div></div></div>
+        <button id="next" aria-label="Следующий букет">→</button>
+        <button id="pause" aria-label="Поставить на паузу">Ⅱ</button>
+      </div>
+    </div>
+  </section>
+  <section class="catalog wrap" id="catalog">
+    <div class="row">
+      <h2>Каталог</h2>
+      <select id="sort" aria-label="Сортировка">
+        <option value="default">По умолчанию</option>
+        <option value="asc">Сначала дешевле</option>
+        <option value="desc">Сначала дороже</option>
+      </select>
+    </div>
+    <div class="row search" hidden>
+      <input id="query" type="search" aria-label="Поиск по каталогу" placeholder="Название или состав букета">
+      <button id="clear">Закрыть</button>
+    </div>
+    <div id="categories" role="group" aria-label="Категории"></div>
+    <section id="builder" hidden aria-label="Собери букет сам">
+      <div id="stems-list"></div>
+      <aside class="recipe">
+        <div class="row"><h3>Ваш букет</h3><button id="reset-mix">Сбросить</button></div>
+        <div class="arrangement">
+          <button type="button" id="magnify" aria-label="Рассмотреть букет крупнее">
+            <canvas width="800" height="620" id="bouquet" role="img"></canvas>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m2 2 6 6"/></svg>
+          </button>
+          <img hidden id="heads" src="assets/heads.png" alt="">
+          <img hidden id="flowers" src="assets/flowers.png" alt="">
+          <img hidden id="bases" src="assets/bases.png" alt="">
+          <img hidden id="trims" src="assets/trims.png" alt="">
+          <small id="sample-label">Пример оформления</small>
+        </div>
+        <label>Сборка и оформление<select id="wrapping"></select></label>
+        <div id="wrap-tone"></div>
+        <label class="ribbon-label">Лента<select id="ribbon"></select></label>
+        <p id="trim-note" hidden>Для корзины и бокса флорист подрежет стебли под высоту основы.</p>
+        <div id="mix-lines"></div>
+        <div class="row mix-total" aria-live="polite"><span id="mix-count"></span><strong id="mix-price"></strong></div>
+        <button class="primary" id="add-mix" disabled>В корзину</button>
+        <small>Доставка рассчитывается отдельно</small>
+      </aside>
+    </section>
+    <div id="products"></div>
+  </section>
+  <section id="delivery">
+    <div class="wrap">
+      <h2>Доставка</h2>
+      <p>Доставляем цветы по Покрову и Петушкам. Оставьте адрес и телефон в корзине. Флорист свяжется с вами, чтобы согласовать время и стоимость доставки.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="#top" class="brand">Тёплый сад</a><small>Демонстрационная витрина</small></footer>
+<dialog id="closeup" aria-label="Ваш букет крупным планом">
+  <button type="button" class="close" aria-label="Закрыть просмотр">×</button>
+  <canvas width="800" height="620" role="img"></canvas>
+</dialog>
+<dialog id="details" aria-labelledby="product-name">
+  <button class="close" aria-label="Закрыть карточку">×</button>
+  <div class="photo"></div>
+  <div class="info">
+    <h2 id="product-name"></h2>
+    <p class="story"></p>
+    <div class="stem-picker">
+      <label for="stems">Количество стеблей</label>
+      <div>
+        <button id="less" aria-label="Убрать один стебель">−</button>
+        <input id="stems" type="text" inputmode="numeric" pattern="[0-9]+" required aria-describedby="stem-error">
+        <button id="more" aria-label="Добавить один стебель">+</button>
+      </div>
+    </div>
+    <small id="stem-error" role="alert" hidden>Введите целое число от 1.</small>
+    <div class="sizes" role="group" aria-label="Количество стеблей"></div>
+    <div class="breakdown" aria-live="polite"></div>
+    <small>Фото показывает стиль композиции. Доставка рассчитывается отдельно.</small>
+    <button class="primary"></button>
+    <details><summary>Как ухаживать за цветами</summary><p class="care"></p></details>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cart-title">
+<div class="cart-heading"><h2 id="cart-title">Корзина</h2><button type="button" id="close-cart" aria-label="Закрыть корзину">×</button></div>
+<div id="cart-items"></div>
+<p class="total" id="cart-total" hidden></p>
+<button type="button" class="button primary" id="checkout" hidden>Перейти к заявке</button>
+<form id="order" hidden>
+<h3>Доставка</h3>
+<label>Имя<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+<label>Город<select name="city" autocomplete="address-level2" required><option value="">Выберите город</option><option>Покров</option><option>Петушки</option></select></label>
+<label>Адрес<input name="address" autocomplete="street-address" maxlength="250" placeholder="Улица, дом, квартира" required></label>
+<label>Комментарий<textarea name="comment" maxlength="500" rows="2"></textarea></label>
+<p id="demo-note">В режиме показа можно использовать вымышленные данные. Письмо отправляться не будет.</p>
+<button class="button primary" type="submit" id="send-order">Отправить заявку</button>
+</form>
+<p id="order-status" role="status" tabindex="-1"></p>
+</dialog>
+</body>
+</html>

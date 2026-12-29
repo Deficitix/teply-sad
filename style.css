@@ -1,0 +1,352 @@
+:root {
+  --wine: #601d33;
+  --line: #e7dedb;
+  --paper: #fffdfa;
+  --rose: #f5e9e8;
+  --serif: 'Times New Roman', Georgia, serif;
+  color: #311f24;
+  background: var(--paper);
+  font: 16px/1.45 Arial, sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+button, input, textarea, select { color: inherit; font: inherit }
+button, select { cursor: pointer }
+button { border: none; background: none; padding: 0 }
+a { color: inherit; text-decoration: none }
+a:hover, nav a:hover { color: #a1415d }
+.wrap { width: min(88%, 1440px); margin: auto }
+header, footer, nav, .tools, .row, .cart-heading, .cart-row, .quantity, .slider, .feature, #open-cart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+header { height: 84px; position: relative; font-size: 15px }
+nav { gap: 34px }
+.brand { font: 38px/1 var(--serif); color: var(--wine); letter-spacing: -2px }
+header .brand { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
+.tools { gap: 26px }
+.tools button { display: flex; align-items: center; gap: 8px; min-height: 44px }
+svg { fill: none; stroke: currentColor; stroke-width: 1.5; width: 23px; stroke-linecap: round }
+#cart-count { border-radius: 50%; background: var(--wine); color: white; font-size: 12px; width: 21px; line-height: 21px }
+.hero .wrap { position: relative; min-height: clamp(408px,36vw,620px); display: flex; align-items: center }
+.caption { padding: 52px 0 84px }
+.kicker { text-transform: uppercase; font-size: 11px; letter-spacing: .21em }
+h1 { font: 400 clamp(78px,7.8vw,138px)/.86 var(--serif); letter-spacing: -.055em; margin: 23px 0 36px }
+h1 i { display: block; font-weight: 400; padding-left: .4em }
+.feature { font-size: 15px; background: #fff9f3; color: var(--wine); padding: 13px 24px; gap: 32px; border-radius: 2px }
+.feature span { font-size: 23px; line-height: 1 }
+.feature:hover { background: #f9dada }
+.slider { position: absolute; bottom: 18px; gap: 16px }
+.slider button { font-size: 25px; width: 32px; height: 44px }
+.track { width: 82px; background: #ffffff55; height: 2px }
+.track div { background: white; height: 100%; width: 50%; transition: transform .3s }
+.catalog { padding: 54px 0 86px; scroll-margin-top: 6px }
+h2 { font: 400 clamp(42px,4vw,76px)/1 var(--serif); letter-spacing: -.05em; color: var(--wine) }
+#sort { background: transparent; font-size: 14px; border: 0; width: 150px; text-align: right }
+#categories { margin: 25px 0 26px; display: flex; flex-wrap: wrap; gap: 10px }
+.category, .add { border: 1px solid #d9cdcc; padding: 9px 19px; font-size: 14px; border-radius: 30px }
+.category:hover, .add:hover { background: var(--rose) }
+.category[aria-pressed=true], .primary { background: var(--wine); color: white; border-color: var(--wine) }
+#products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 40px 20px }
+article { display: flex; flex-direction: column }
+.photo { display: block; width: 100%; aspect-ratio: 1; background-size: 200% 200%; background-color: var(--rose) }
+article .photo { transition: filter .25s }
+article .photo:hover { filter: brightness(.9) }
+h3 { font: 26px/1.1 var(--serif); letter-spacing: -.035em; margin: 17px 0 8px }
+h3 button { text-align: left }
+article p, .info p { font-size: 14px; color: #74686a; margin-bottom: 18px }
+article .row { margin-top: auto; flex-wrap: wrap; gap: 8px }
+.add { color: var(--wine); padding: 7px 15px }
+.search { margin-top: 18px }
+#delivery { background: var(--rose); padding: 64px 0 }
+#delivery .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 25px }
+#delivery p { max-width: 540px; line-height: 1.65 }
+footer { padding: 36px 0 }
+footer small { text-align: right }
+dialog { border: none; padding: 0; background: var(--paper); color: inherit; max-height: 94dvh; width: min(92%,460px); max-width: 100% }
+dialog::backdrop { background: #1c11168f }
+dialog h2 { font-size: 38px }
+.close, #close-cart { font-size: 30px; border-radius: 50%; background: var(--paper); width: 40px; height: 40px }
+.close { position: absolute; top: 12px; right: 12px }
+.info { padding: 24px }
+.info p { margin-top: 12px }
+.primary { padding: 15px; width: 100% }
+.primary:hover { background: #7e2b47 }
+#cart { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(100%,470px); padding: 26px }
+.cart-row, .cart-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px }
+.cart-row { font-size: 14px; gap: 8px }
+.quantity { gap: 9px }
+.quantity button { font-size: 20px; width: 30px; height: 34px }
+.total { margin: 22px 0; font-weight: bold }
+form, label { display: grid; gap: 10px; font-size: 14px }
+input, textarea, form select { width: 100%; min-width: 0; background: white; border: 1px solid var(--line); padding: 12px; font-size: 16px }
+#order-status { margin-top: 15px; color: var(--wine) }
+@media (max-width: 1000px) {
+  #products { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .wrap { width: 92% }
+  .hero { background-position: 58% center }
+}
+@media (max-width: 700px) {
+  header { height: 66px }
+  header .brand { position: static; transform: none; order: -1 }
+  .brand { font-size: 29px }
+  .tools { gap: 16px }
+  nav { display: none }
+  .hero .wrap { min-height: 430px; align-items: end }
+  h1 { font-size: 74px; margin: 16px 0 28px }
+  .caption { padding-bottom: 82px }
+  .slider { bottom: 13px }
+  .catalog { padding: 36px 0 52px }
+  #categories { gap: 6px; margin: 18px 0 }
+  .category { font-size: 13px; padding: 7px 12px }
+  #products { gap: 26px 12px }
+  h3 { font-size: 22px; margin-top: 12px }
+  article p { font-size: 13px; margin-bottom: 12px }
+  .add { width: 100%; padding: 9px }
+  #delivery .wrap { grid-template-columns: 1fr }
+  #delivery { padding: 36px 0 }
+  footer small { font-size: 11px }
+  #cart { padding: 18px }
+  #sort { width: 124px; font-size: 13px }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+.hero { position: relative; isolation: isolate; background: #38121e; overflow: hidden; color: #fffaf4 }
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 52%;
+  opacity: 0;
+  transition: opacity .9s ease-in-out;
+}
+.scene.active { opacity: 1 }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #210b17dc, #260f184d 55%, #180e1208);
+}
+.scene:nth-child(2) { background-position: center 60% }
+.scene:nth-child(3) { background-position: center 58% }
+.track div { width: 33.333% }
+#pause { font: 18px Arial; margin-left: 4px }
+.photo { background-size: cover; background-position: center }
+#details { width: min(94%,960px) }
+#details[open] { display: grid; grid-template-columns: 46% 54% }
+#details .photo { aspect-ratio: auto; min-height: 100% }
+#details .info { padding: 42px 38px 30px }
+#details .close { top: 6px; right: 6px; z-index: 1 }
+.story, .info .care { line-height: 1.55; color: #58474a }
+.sizes { display: flex; gap: 8px; margin: 10px 0 18px }
+.stem-picker, .stem-picker div { display: flex; align-items: center }
+.stem-picker { justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.stem-picker label { font-weight: bold }
+.stem-picker div { border: 1px solid #dfd6d5; border-radius: 4px }
+.stem-picker button {
+  width: 40px;
+  height: 42px;
+  font-size: 21px;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.stem-picker button:active { background: var(--rose) }
+.stem-picker button:disabled, .info .primary:disabled { opacity: .45; cursor: default }
+#stems { width: 66px; text-align: center; padding: 9px 0; border: none; background: transparent }
+#stem-error { color: #9b1931 }
+.sizes button { flex: 1; border: 1px solid #dfd6d5; padding: 10px 3px; border-radius: 3px }
+.sizes [aria-pressed=true] { background: var(--rose); border-color: var(--wine); color: var(--wine) }
+.breakdown { border-top: 1px solid var(--line); padding: 10px 0 }
+.breakdown div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 4px 0 }
+.breakdown b { white-space: nowrap; font-weight: 500 }
+.info small, .cart-row small { display: block; color: #705f63; margin: 6px 0 14px }
+.info details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px }
+summary { cursor: pointer; font-size: 14px }
+.cart-row small { margin-bottom: 6px }
+@media(max-width:700px) {
+  .scene::after { background: linear-gradient(15deg,#200913d9,transparent 100%) }
+  #details[open] { display: block }
+  #details .photo { height: 30dvh; min-height: 0 }
+  #details .info { padding: 21px 18px }
+  #details h2 { font-size: 32px }
+  #details .close { position: sticky; float: right; margin: 6px 6px 0 0 }
+  .info .primary { position: sticky; bottom: 0 }
+}
+@media(prefers-reduced-motion:reduce) { .scene { transition: none } }
+.category[data-category=mix][aria-pressed=false] { color: var(--wine); background: var(--rose); border-color: #dfc5ca }
+#builder { display: grid; grid-template-columns: 1fr minmax(310px, 30%); gap: 36px; align-items: start }
+#stems-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 16px }
+.stem-card { display: flex; flex-direction: column }
+.specimen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #f7e9d6;
+}
+.stem-image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 100%;
+  aspect-ratio: 1 / 2;
+  background-size: 400% 300%;
+  background-position: var(--column) var(--row);
+  transform: translateY(var(--offset));
+  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent),
+    linear-gradient(transparent, black 4% 97%, transparent);
+  mask-composite: intersect;
+}
+.specimen:has(.garden-stems) { background: #f9eddd }
+.spring-stems { background-image: url('assets/stems-a.png') }
+.garden-stems { background-image: url('assets/stems-b.png') }
+.measure {
+  position: absolute;
+  left: 5%;
+  bottom: 5%;
+  top: calc(5% + var(--offset));
+  font-size: clamp(10px, 1vw, 13px);
+  color: #765b56;
+  white-space: nowrap;
+}
+.measure::after {
+  content: "";
+  position: absolute;
+  inset: 1.7em auto 0 0;
+  width: 6px;
+  border-block: 1px solid;
+  border-left: 1px solid;
+}
+.hero .wrap { min-height: clamp(510px, 48vw, 780px) }
+.botanical, .bloom { background: #fbf7ed; color: #42362e }
+body:has(.botanical) header { background: #fbf7ed; box-shadow: 0 0 0 100vmax #fbf7ed; clip-path: inset(0 -100vmax) }
+.bloom::after { display: none }
+.peonies {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 99%;
+  width: min(38vw, 616px);
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, black 4% 96%, transparent);
+}
+.botanical .caption { padding: 0; margin-top: 8%; width: 24% }
+.botanical .kicker { color: #785d50; font-size: 10px; letter-spacing: .2em }
+.botanical h1 {
+  font-size: clamp(40px,4vw,76px);
+  letter-spacing: -.045em;
+  margin: 14px 0 16px;
+  line-height: 1.03;
+}
+.botanical h1 i { display: inline; padding-left: 0 }
+.bloom-note, .florist-note { display: none }
+.botanical .bloom-note, .botanical .florist-note {
+  display: block;
+  font-size: clamp(14px,1.13vw,18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  max-width: 27ch;
+  color: #5e5046;
+}
+.florist-note { position: absolute; right: 0; top: 27%; width: 22% }
+.florist-note h2 { font-size: clamp(23px,2.1vw,39px); font-style: italic; margin-bottom: 10px; color: #49352c }
+.botanical .feature {
+  position: absolute;
+  bottom: 9%;
+  right: 2%;
+  background: transparent;
+  color: inherit;
+  border: 1px solid;
+  border-radius: 40px;
+  white-space: nowrap;
+}
+.botanical .feature:hover { background: #efe4d6 }
+.botanical .slider { bottom: 8% }
+.botanical .track { background: #d7c8bc }
+.botanical .track div { background: currentColor }
+@keyframes arrive {
+  from { opacity: 0; transform: translate(-50%, 9%) }
+  to { opacity: 1; transform: translate(-50%, 0) }
+}
+@keyframes appear {
+  from { opacity: 0; translate: 0 10px; filter: blur(4px) }
+  to { opacity: 1; translate: 0 0; filter: blur(0) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stem-image { transition: transform .5s ease }
+  .measure { transition: top .5s ease }
+  .botanical .peonies { animation: arrive 1.45s cubic-bezier(.18,.72,.24,1) both }
+  .botanical .caption > *, .botanical .florist-note { animation: appear .9s .44s ease-out both }
+  .botanical .florist-note { animation-delay: .65s }
+  .botanical .feature { animation-delay: .8s }
+  .botanical.paused .peonies { animation-play-state: paused }
+}
+@media (max-width: 900px) {
+  .hero .wrap { min-height: clamp(530px,75svh,730px) }
+  .hero { margin: 0 3%; border-radius: 24px }
+  .botanical { background: #efe5d5 }
+  .bloom { background: #efe5d5 }
+  .peonies { height: 100%; width: 100%; object-fit: cover; object-position: 50% 26%; mask-image: none }
+  .bloom::after { display: block; background: linear-gradient(transparent 52%, #29150c70 100%) }
+  .botanical .wrap { justify-content: center; align-items: flex-end; text-align: center }
+  .botanical .caption { width: 100%; margin: 0 0 80px; color: white }
+  .botanical h1 { font-size: clamp(39px,9vw,64px); margin-bottom: 20px; text-shadow: 0 1px 12px #35181680 }
+  .botanical .feature { position: static; margin: auto; color: white; background: #4b382edb; border-color: #ffffff70 }
+  .botanical .feature:hover { background: #49352c }
+  .botanical .bloom-note, .botanical .florist-note, .botanical .kicker { display: none }
+  .botanical .slider { color: white; bottom: 16px }
+  .hero:not(.botanical) h1 { font-size: 60px; margin: 12px 0 22px }
+}
+
+.arrangement { margin: 14px 0; background: #fffaf5; border-radius: 6px; overflow: hidden }
+#bouquet { display: block; width: 100%; height: auto }
+#magnify { position: relative; display: block; width: 100%; cursor: zoom-in }
+#magnify svg { position: absolute; bottom: 10px; right: 10px; padding: 7px; width: 33px; background: var(--paper); border-radius: 50% }
+#closeup { width: min(94%,800px,120dvh); border-radius: 8px }
+#closeup canvas { display: block; width: 100% }
+.arrangement #sample-label { margin: 7px 0; color: #765b56; font-size: 12px }
+.stem-card h3 { font-size: 23px }
+.stem-card p { color: #705f63; font-size: 14px; margin: auto 0 12px }
+.stem-card .stem-picker div { width: 100%; justify-content: space-between }
+.stem-card .stem-picker input { text-align: center; padding: 6px 0; width: 44%; border: none; background: transparent }
+.stem-card.selected .stem-picker div { border-color: var(--wine); background: var(--rose) }
+.recipe { position: sticky; top: 16px; background: #f6eeeb; padding: 24px; color: var(--wine) }
+.recipe h3 { margin: 0; font-size: 31px }
+.recipe label, #mix-lines { color: #493439; font-size: 14px }
+#reset-mix { font-size: 13px; text-decoration: underline; text-underline-offset: 4px }
+#mix-lines { margin: 18px 0; padding: 12px 0; border-block: 1px solid #ddcdca }
+#mix-lines .row { padding: 5px 0; gap: 6px }
+#mix-lines span:last-child { white-space: nowrap }
+#builder select { width: 100%; min-width: 0; padding: 10px 5px; border: 1px solid #ddcdca; background: var(--paper); font-size: 14px }
+.stem-card label, .tone-label, #trim-note { font-size: 13px; color: #705f63 }
+.stem-card label { gap: 5px; margin-bottom: 12px }
+.tones { display: flex; gap: 8px; padding: 8px 3px 14px; flex-wrap: wrap }
+.tones input { appearance: none; margin: 0; width: 25px; height: 25px; border-radius: 50%; padding: 0; cursor: pointer; background: var(--tone); border: 1px solid #37182622 }
+.tones input:checked { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--wine) }
+.tones input:focus-visible { outline-offset: 5px }
+#wrap-tone, .ribbon-label, #trim-note { margin-top: 12px }
+#wrap-tone .tones { padding-bottom: 2px }
+.recipe { max-height: calc(100dvh - 32px); overflow-y: auto }
+@media(max-width:740px) { .recipe { max-height: none; overflow: visible } }
+.mix-total { margin: 18px 0 }
+.mix-total strong { font: 29px var(--serif) }
+.recipe small { display: block; margin-top: 10px; text-align: center }
+#add-mix:disabled { opacity: .45; cursor: default }
+@media(max-width:1040px) {
+  #builder { gap: 20px }
+  #stems-list { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:740px) {
+  #builder { grid-template-columns: minmax(0,1fr) }
+  .recipe { position: static; padding: 20px }
+  .stem-card h3 { font-size: 20px }
+  #stems-list { gap: 20px 12px }
+}
