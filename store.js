@@ -1,6 +1,6 @@
 const categories = [
   ['all', 'Все товары'],
-  ['mix', 'Собери букет сам'],
+  ['mix', 'Собрать букет'],
   ['flowers', 'Цветы'],
   ['bouquets', 'Букеты'],
   ['boxes', 'Цветы в коробке'],
@@ -13,7 +13,7 @@ const products = [
     id: 'peonies', category: 'flowers', name: 'Розовые пионы',
     description: 'Пышные бутоны в оттенках розового зефира',
     story: 'Плотные бутоны постепенно раскрываются в крупные розовые чаши. Оставляем между ними немного воздуха, чтобы у каждого пиона было место расправить лепестки.',
-    care: 'Подрежьте стебли и поставьте в прохладную воду. Оставьте вазу вдали от прямого солнца, чтобы пионы раскрывались медленнее.',
+    care: 'Подрежьте стебли и поставьте в прохладную воду. Оставьте вазу вдали от прямого солнца, чтобы пионы раскрывались медленнее. Меняйте воду каждый день.',
     flowers: [['Пион', 700, [5, 7, 11]]],
     finish: 'Сборка, крафт и атласная лента', fee: 400
   },
@@ -157,7 +157,7 @@ function makeMix(counts, wrapIndex, design) {
   if (!Number.isSafeInteger(price * 99)) return null;
   return {
     key: keyParts.join('-'),
-    product: { name: 'Свой букет' }, stems, lines, price,
+    product: { name: 'Свой букет' }, stems, lines, price, counts, design, wrapIndex,
     description: lines.map(line => line.label).join(', ')
   };
 }
@@ -349,296 +349,9 @@ function photoStyle(product) {
 
 
 const builder = document.querySelector('#builder');
-const stemList = document.querySelector('#stems-list');
-const wrapping = document.querySelector('#wrapping');
-const addMix = document.querySelector('#add-mix');
-wrapping.innerHTML = wraps.map(({ name, fee }) =>
-  `<option>${name} · ${money.format(fee)}</option>`).join('');
-
-const ribbon = document.querySelector('#ribbon');
-ribbon.innerHTML = ribbons.map((name, i) =>
-  `<option>${name}${i ? ' · +100 ₽' : ''}</option>`).join('');
-const palette = {
-  Розовый: '#ed9cb3', Белый: '#ffffff', Бордовый: '#721e3e', Жёлтый: '#f7d352',
-  Красный: '#c32339', Персиковый: '#ffb48f', Голубой: '#91b9e3', Сиреневый: '#bfabdf',
-  Пудровый: '#e6bebc', Кремовый: '#faebca', Чёрный: '#292629', Натуральный: '#c79c69',
-  Шоколадный: '#704631'
-};
-function colorPicker(container, colors, group, label) {
-  container.hidden = !colors.length;
-  container.innerHTML = `<div class="tone-label">${label} · <span>${colors[0] || ''}</span></div>
-    <div class="tones" role="radiogroup" aria-label="${label}">
-      ${colors.map((color, i) => `<input type="radio" name="${group}" value="${i}"
-        aria-label="${color}" title="${color}" style="--tone:${palette[color]}" ${i === 0 ? 'checked' : ''}>`).join('')}
-    </div>`;
-  container.onchange = event => {
-    container.querySelector('span').textContent = colors[event.target.value];
-    updateMix();
-  };
-}
-const wrapTone = document.querySelector('#wrap-tone');
-function setupWrap() {
-  colorPicker(wrapTone, wraps[wrapping.selectedIndex].colors, 'wrap-tone', 'Цвет оформления');
-  document.querySelector('#trim-note').hidden = wrapping.selectedIndex < 3;
-}
-setupWrap();
-
-const mixInputs = mixFlowers.map(({ id, name, colors, length }, index) => {
-  const card = document.createElement('div');
-  card.className = 'stem-card';
-  card.innerHTML = `
-    <div class="specimen" role="img">
-      <div class="stem-image"></div>
-      <span class="measure"></span>
-    </div>
-    <h3>${name}</h3>
-    <div class="flower-tone"></div>
-    <label>Длина стебля<select aria-label="${name}, длина">
-      ${lengthFees.map((fee, i) => `<option>${length + i * 10} см${fee ? ' · +' + fee + ' ₽' : ''}</option>`).join('')}
-    </select></label>
-    <p></p>
-    <div class="stem-picker"><div>
-      <button aria-label="Убрать один цветок — ${name}">−</button>
-      <input inputmode="numeric" pattern="[0-9]+" value="0" aria-label="${name}, количество">
-      <button aria-label="Добавить один цветок — ${name}">+</button>
-    </div></div>`;
-  card.querySelector('.stem-image').classList.add(index < 3 ? 'spring-stems' : 'garden-stems');
-  card.style.setProperty('--row', (index % 3) * 50 + '%');
-  colorPicker(card.querySelector('.flower-tone'), colors, id, 'Цвет');
-  card.querySelector('select').onchange = updateMix;
-  const input = card.querySelector('.stem-picker input');
-  input.onfocus = () => input.select();
-  input.oninput = updateMix;
-  input.onblur = () => {
-    if (!input.value) input.value = '0';
-    updateMix();
-  };
-  card.querySelectorAll('button').forEach((button, index) => {
-    enableStemRepeat(button);
-    button.onclick = () => {
-      const current = input.validity.valid ? Number(input.value) : 0;
-      input.value = Math.max(0, current + (index ? 1 : -1));
-      updateMix();
-    };
-  });
-  stemList.append(card);
-  return input;
-});
-
-const preview = document.querySelector('#bouquet');
 const closeup = document.querySelector('#closeup');
-document.querySelector('#magnify').onclick = () => {
-  const enlarged = closeup.querySelector('canvas');
-  enlarged.getContext('2d').drawImage(preview, 0, 0);
-  enlarged.setAttribute('aria-label', preview.getAttribute('aria-label'));
-  closeup.showModal();
-};
-closeup.querySelector('.close').onclick = () => closeup.close();
-const sheets = [...document.querySelectorAll('.arrangement img')];
-const [heads, flowers, bases, trims] = sheets;
-const ribbonColors = ['', '#f5e0b4', '#ec99b1', '#86173b', '#60703d'];
-
-// Coordinates are fractions of the original studio sheets.
-function headTile(species, color) {
-  if (species === 0 || species === 4) {
-    const tile = species === 0 ? color : 10 + color;
-    return [heads, tile % 4 / 4, [.084, .37, .661][Math.floor(tile/4)], .25, .25];
-  }
-  const row = [0, 1, 0, 2, 0, 3][species];
-  return [flowers, color / 4, row / 4, .25, .25];
-}
-
-function tile(sheet, index) {
-  return [sheet, index % 2 / 2, Math.floor(index / 2) / 2, .5, .5];
-}
-
-const materials = new Map();
-function textile(source, color, exposure) {
-  if (!color) return source;
-  const [image, x, y, w, h] = source;
-  const key = [image.id, x, y, color].join(':');
-  if (!materials.has(key)) {
-    const layer = document.createElement('canvas');
-    layer.width = image.naturalWidth * w;
-    layer.height = image.naturalHeight * h;
-    const paint = layer.getContext('2d');
-    const copy = () => paint.drawImage(image, x * image.naturalWidth, y * image.naturalHeight,
-      layer.width, layer.height, 0, 0, layer.width, layer.height);
-    paint.fillStyle = color;
-    paint.fillRect(0, 0, layer.width, layer.height);
-    // A neutral midpoint preserves the photographed creases and specular highlights.
-    paint.globalCompositeOperation = 'hard-light';
-    paint.filter = 'grayscale(1) brightness(' + exposure + ')';
-    copy();
-    paint.filter = 'none';
-    paint.globalCompositeOperation = 'destination-in';
-    copy();
-    materials.set(key, [layer, 0, 0, 1, 1]);
-  }
-  return materials.get(key);
-}
-
-function drawArrangement(counts, design, mix) {
-  const [tone, tie, ...choices] = design;
-  const wrap = wrapping.selectedIndex;
-  const material = wraps[wrap].colors[tone];
-  const sample = !mix?.stems;
-  const total = sample ? 7 : mix.stems;
-  const amount = Math.min(total, 65);
-  document.querySelector('#sample-label').textContent = sample ? 'Пример оформления' :
-    total > amount ? 'Вид букета · часть стеблей скрыта' : 'Предпросмотр букета';
-  preview.setAttribute('aria-label', mix?.description || 'Пример оформления');
-  if (!sheets.every(sheet => sheet.naturalWidth)) return;
-  const ctx = preview.getContext('2d');
-  const backdrop = ctx.createLinearGradient(0, 0, 800, 620);
-  backdrop.addColorStop(0, '#fffaf3');
-  backdrop.addColorStop(1, '#e4dcd2');
-  ctx.fillStyle = backdrop;
-  ctx.fillRect(0, 0, 800, 620);
-  ctx.save();
-  ctx.translate(400, 565);
-  ctx.scale(1, .11);
-  const shadow = ctx.createRadialGradient(0,0,0,0,0,wrap >= 3 ? 310 : 180);
-  shadow.addColorStop(0, '#4024176b');
-  shadow.addColorStop(1, '#40241700');
-  ctx.fillStyle = shadow;
-  ctx.fillRect(-360,-360,720,720);
-  ctx.restore();
-
-  function place([image,x,y,w,h], cx, cy, width, height, angle = 0, depth = 0) {
-    const iw = image.naturalWidth || image.width;
-    const ih = image.naturalHeight || image.height;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(angle);
-    if (depth) {
-      ctx.shadowBlur = depth;
-      ctx.shadowOffsetX = depth * .22;
-      ctx.shadowOffsetY = depth * .52;
-      ctx.shadowColor = '#30110980';
-    }
-    ctx.drawImage(image, x*iw, y*ih, w*iw, h*ih, -width/2,-height/2,width,height);
-    ctx.restore();
-  }
-
-  const boxed = wrap >= 3;
-  const fullness = Math.min(1, .46 + Math.sqrt(amount)*.16);
-  const baseWidth = 520*fullness;
-  const color = material === 'Натуральный' ? null : palette[material];
-  const centerY = boxed ? 231 : 192;
-  if (wrap === 0) place(tile(bases,0),400,348,baseWidth*.94,468);
-  if (wrap === 1) place(textile(tile(bases,1),color,.86),400,332,baseWidth*1.29,500);
-  if (wrap === 2) place(textile(tile(trims,1),color,.76),400,326,baseWidth*1.3,502);
-  if (wrap === 3) place(textile(tile(bases,2),color,.94),400,312,baseWidth,535);
-  if (wrap === 4) place(textile(tile(bases,3),color,.83),400,423,baseWidth*.97,374);
-
-  place(tile(trims,2),400,centerY+27,baseWidth*.90,268);
-  const blooms = [];
-  const radius = Math.min(193, baseWidth*.39);
-  const scale = Math.min(212, 620 / Math.sqrt(amount));
-  // Distribute the visible portion of each variety through the arrangement.
-  const remaining = sample ? [5,0,0,0,0,2] : counts.slice();
-  let visible = 0;
-  remaining.forEach((count, species) => {
-    if (!count) return;
-    const allocated = Math.max(1, Math.round(count * amount / total));
-    const colorIndex = sample ? 0 : choices[2*species];
-    for (let j=0; j<allocated; j++) {
-      const position = (j + .5) / allocated;
-      blooms.push({ species, colorIndex, position });
-      visible++;
-    }
-  });
-  blooms.sort((a,b)=>a.position-b.position);
-  blooms.forEach((b,i) => {
-    const theta = i*2.39996 + .4;
-    const distance = Math.sqrt(i / Math.max(1,visible-1));
-    const length = sample ? 1 : choices[b.species*2+1];
-    const offset = boxed ? 0 : (length-1)*17;
-    b.x = 400 + Math.cos(theta)*distance*radius;
-    b.y = centerY + Math.sin(theta)*distance*radius*.58 - offset;
-    b.width = scale * [1,.82,.93,1.14,.74,1][b.species] * (.97+.08*Math.sin(i*31));
-    b.angle = (b.x-400)*.002 + Math.sin(i*2.3)*.28;
-    if (b.species === 0 || b.species === 4) b.angle += i*1.7;
-  });
-  const left = Math.min(...blooms.map(b=>b.x-b.width/2));
-  const right = Math.max(...blooms.map(b=>b.x+b.width/2));
-  for (const b of blooms.sort((a,b)=>a.y-b.y)) {
-    place(headTile(b.species,b.colorIndex),b.x+400-(left+right)/2,b.y,b.width,b.width,b.angle,12);
-  }
-  if (tie) {
-    const bow = textile(tile(trims,0),ribbonColors[tie],.76);
-    place(bow,400,boxed ? 469 : wrap === 2 ? 498 : 477,boxed ? 245 : 212,boxed ? 214 : 209,-.06,10);
-  }
-}
-sheets.forEach(sheet => { sheet.onload = updateMix; });
-
-function updateMix() {
-  const design = [Number(wrapTone.querySelector(':checked')?.value || 0), ribbon.selectedIndex];
-  const counts = mixInputs.map((input, i) => {
-    const card = input.closest('.stem-card');
-    const size = card.querySelector('select').selectedIndex;
-    const color = Number(card.querySelector('.tones :checked').value);
-    design.push(color, size);
-    const { name, colors, length } = mixFlowers[i];
-    const cm = length + size * 10;
-    const specimen = card.querySelector('.specimen');
-    specimen.setAttribute('aria-label', [name, colors[color], cm + ' см'].join(', '));
-    specimen.style.setProperty('--column', color * 100 / 3 + '%');
-    specimen.style.setProperty('--offset', (1 - cm / (length + 20)) * 88 + '%');
-    specimen.querySelector('.measure').textContent = cm + ' см';
-    card.querySelector('p').textContent = money.format(mixFlowers[i].rate + lengthFees[size]) + ' за стебель';
-    const count = input.validity.valid ? Number(input.value) : NaN;
-    input.previousElementSibling.disabled = !(count > 0);
-    card.classList.toggle('selected', count > 0);
-    return count;
-  });
-  const mix = makeMix(counts, wrapping.selectedIndex, design);
-  drawArrangement(counts, design, mix);
-  const lines = document.querySelector('#mix-lines');
-  if (mix?.stems) {
-    lines.innerHTML = mix.lines.map(line =>
-      `<div class="row"><span>${line.label}</span><span>${money.format(line.cost)}</span></div>`).join('');
-  } else {
-    lines.textContent = mix ? 'Выберите цветы и укажите количество каждого вида.' : 'Проверьте количество цветов. Используйте целые числа от нуля.';
-  }
-  document.querySelector('#mix-count').textContent = 'Стеблей · ' + (mix?.stems || 0);
-  document.querySelector('#mix-price').textContent = money.format(mix?.stems ? mix.price : 0);
-  addMix.disabled = !mix?.stems;
-  addMix.onclick = () => {
-    changeQuantity(mix.key, 1);
-    cartDialog.showModal();
-  };
-}
-wrapping.onchange = () => {
-  setupWrap();
-  updateMix();
-};
-ribbon.onchange = updateMix;
-document.querySelector('#reset-mix').onclick = () => {
-  mixInputs.forEach((input, i) => {
-    input.value = 0;
-    const card = input.closest('.stem-card');
-    card.querySelector('select').selectedIndex = 0;
-    card.querySelector('.tones input').checked = true;
-    card.querySelector('.tone-label span').textContent = mixFlowers[i].colors[0];
-  });
-  wrapping.selectedIndex = 0;
-  ribbon.selectedIndex = 0;
-  setupWrap();
-  updateMix();
-};
-updateMix();
 
 function renderCatalog() {
-  const building = selectedCategory === 'mix';
-  builder.hidden = !building;
-  catalog.hidden = sort.hidden = building;
-  if (building) {
-    search.parentElement.hidden = true;
-    search.value = '';
-    return;
-  }
   const term = search.value.trim().toLowerCase();
   const items = products.filter(product => {
     const matches = selectedCategory === 'all' || selectedCategory === product.category;
@@ -669,6 +382,7 @@ details.querySelector('.close').onclick = () => details.close();
 sort.onchange = renderCatalog;
 search.oninput = renderCatalog;
 document.querySelector('#search-toggle').onclick = () => {
+  if (!builder.hidden) location.hash = 'catalog';
   search.parentElement.hidden = false;
   categoryList.querySelector('[data-category="all"]').click();
   search.focus({ preventScroll: true });
@@ -687,14 +401,14 @@ const slides = [
   ['tulips', 'Монобукеты', 'Белые <i>тюльпаны</i>']
 ];
 const pause = hero.querySelector('#pause');
-const slideInterval = 4000;
-let paused = false;
+const slideInterval = 8500;
+let paused = true;
 let current = 0;
 let timer;
 
 function scheduleSlide() {
   clearTimeout(timer);
-  const stopped = paused || details.open || cartDialog.open || closeup.open;
+  const stopped = !builder.hidden || paused || details.open || cartDialog.open || closeup.open;
   hero.classList.toggle('paused', stopped);
   pause.textContent = paused ? '▷' : 'Ⅱ';
   pause.setAttribute('aria-label', paused ? 'Продолжить показ' : 'Поставить на паузу');
@@ -734,20 +448,34 @@ scheduleSlide();
 function renderCart() {
   const items = Object.keys(cart).map(id => {
     const option = storedOption(id);
-    return { id, name: option.product.name, price: option.price, stems: option.stems, description: option.description };
+    return { id, name: option.product.name, price: option.price, stems: option.stems, description: option.description, lines: option.lines };
   });
   const count = items.reduce((total, { id }) => total + cart[id], 0);
   const total = items.reduce((sum, { id, price }) => sum + cart[id] * price, 0);
   cartCount.textContent = count;
-  cartItems.innerHTML = items.map(({ id, name, price, stems, description }) => `
-    <div class="cart-row"><div><strong>${name}</strong>${description ? '<small>' + description + '</small>' : ''}<small>${stems} шт. в композиции · ${money.format(price)} × ${cart[id]}</small>${money.format(price * cart[id])}</div>
-      <div class="quantity">
+  cartItems.innerHTML = items.map(({ id, name, price, stems, description, lines }) => {
+    const controls = `<div class="quantity">
         <button type="button" data-decrease="${id}" aria-label="Уменьшить количество: ${name}">−</button>
         <span>${cart[id]}</span>
         <button type="button" data-increase="${id}" aria-label="Увеличить количество: ${name}">+</button>
         <button type="button" data-remove="${id}" aria-label="Удалить: ${name}">×</button>
-      </div>
-    </div>`).join('') || '<p>Корзина пока пуста.</p>';
+      </div>`;
+    if (id.startsWith('custom-')) {
+      return `<div class="cart-row custom-row">
+        <div class="cart-bouquet">
+          <canvas width="240" height="240" data-arrangement="${id}" aria-hidden="true" hidden></canvas>
+          <div><strong>${name}</strong><small>Стеблей · ${stems}</small>
+            <details><summary>Состав и оформление</summary>
+              ${lines.map(line => '<p>' + line.label + '</p>').join('')}
+            </details>
+          </div>
+        </div>
+        <div class="row"><strong>${money.format(price * cart[id])}</strong>${controls}</div>
+      </div>`;
+    }
+    return `<div class="cart-row"><div><strong>${name}</strong>${description ? '<small>' + description + '</small>' : ''}<small>${stems} шт. в композиции · ${money.format(price)} × ${cart[id]}</small>${money.format(price * cart[id])}</div>${controls}</div>`;
+  }).join('') || '<p>Корзина пока пуста.</p>';
+  cartItems.dispatchEvent(new Event('cart-render'));
   cartTotal.textContent = `Сумма по товарам · ${money.format(total)}`;
   cartTotal.hidden = !count;
   if (!count) orderForm.hidden = true;
@@ -759,6 +487,10 @@ categoryList.innerHTML = categories.map(([id, name]) => `<button type="button" c
 categoryList.addEventListener('click', event => {
   const button = event.target.closest('[data-category]');
   if (!button) return;
+  if (button.dataset.category === 'mix') {
+    location.hash = 'builder';
+    return;
+  }
   categoryList.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-pressed', 'true');
   selectedCategory = button.dataset.category;
@@ -793,3 +525,23 @@ orderForm.addEventListener('submit', event => {
 
 renderCatalog();
 renderCart();
+
+const menu = document.querySelector('#menu');
+function toggleMenu(state) {
+  menu.setAttribute('aria-expanded', String(state));
+}
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
+document.querySelector('#links a').onclick = () => {
+  document.querySelector('#clear').click();
+  categoryList.querySelector('[data-category="all"]').click();
+};

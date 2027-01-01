@@ -6,15 +6,17 @@
 <meta name="description" content="Демонстрационная витрина цветочной мастерской с доставкой по Покрову и Петушкам.">
 <title>Тёплый сад — цветочная мастерская</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="builder.css">
 <script src="store.js" defer></script>
+<script src="builder.js" defer></script>
 </head>
 <body id="top">
 <header class="wrap">
-  <nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a></nav>
-  <a class="brand" href="#top">Тёплый сад</a>
+  <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 6H22M2 12H22M2 18H17"/></svg></button><nav id="links"><a href="#catalog">Каталог</a><a href="#builder" id="compose">Собрать букет</a><a href="#delivery">Доставка</a></nav>
+  <a class="brand" href="#top"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M22 48Q20 34 24 23M23 42Q17 28 3 30Q8 43 23 42M22 37Q28 24 41 25Q37 36 22 37M23 23Q7 23 7 7Q19 9 23 23Q25 10 39 6Q39 22 23 23M14 9Q13 4 18 3L23 7L28 3Q33 4 32 9M23 7V15"/></svg>Тёплый сад</a>
   <div class="tools">
     <button id="search-toggle" aria-label="Искать в каталоге"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
-    <button id="open-cart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="cart-count">0</span></button>
+    <button id="open-cart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span class="cart-label">Корзина</span><span id="cart-count">0</span></button>
   </div>
 </header>
 <main>
@@ -28,23 +30,101 @@
       <div class="caption">
         <p class="kicker">Цветы сезона</p>
         <h1>Время <i>пионов</i></h1>
-        <p class="bloom-note">Оставьте пионам простор в вазе. Каждый бутон раскроется в своём ритме.</p>
-        <button class="feature" data-view="peonies">Выбрать букет <span aria-hidden="true">⟶</span></button>
+        <p class="region">Доставка цветов по Покрову и Петушкам</p>
+        <button class="feature" data-view="peonies">Выбрать букет</button>
       </div>
-      <div class="florist-note"><h2>Совет флориста</h2><p>Чтобы пионы дольше оставались свежими, меняйте воду каждый день и держите букет в прохладе.</p></div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><text><textPath href="#circle" textLength="287">ЦВЕТОЧНАЯ МАСТЕРСКАЯ  •  ТЁПЛЫЙ САД  •  </textPath></text></svg><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M22 48Q20 34 24 23M23 42Q17 28 3 30Q8 43 23 42M22 37Q28 24 41 25Q37 36 22 37M23 23Q7 23 7 7Q19 9 23 23Q25 10 39 6Q39 22 23 23M14 9Q13 4 18 3L23 7L28 3Q33 4 32 9M23 7V15"/></svg>
+      </div>
       <div class="slider">
-        <button id="prev" aria-label="Предыдущий букет">←</button>
+        <button id="prev" aria-label="Предыдущий букет"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
         <div class="track"><div></div></div>
-        <button id="next" aria-label="Следующий букет">→</button>
+        <button id="next" aria-label="Следующий букет"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
         <button id="pause" aria-label="Поставить на паузу">Ⅱ</button>
       </div>
     </div>
   </section>
+  <section id="builder" class="wrap" hidden aria-labelledby="studio-heading">
+    <div class="stage">
+      <div class="arrangement">
+        <button type="button" id="magnify" aria-label="Рассмотреть букет крупнее">
+          <canvas width="1440" height="1440" id="bouquet" role="img"></canvas>
+          <span class="zoom-tool" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
+        </button>
+        <img hidden id="heads" data-src="assets/heads.png" alt="">
+        <img hidden id="flowers" data-src="assets/flowers.png" alt="">
+        <img hidden id="bases" data-src="assets/bases.png" alt="">
+        <img hidden id="trims" data-src="assets/trims.png" alt="">
+        <span id="sample-label">Пример букета</span>
+        <button type="button" id="apply-example">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+          Взять за основу
+        </button>
+      </div>
+    </div>
+    <div class="studio-panel">
+      <div class="studio-heading">
+        <h1 id="studio-heading" tabindex="-1">Соберите <i>букет</i></h1>
+        <button type="button" id="reset-mix">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>
+          <span>Сбросить</span>
+        </button>
+      </div>
+      <div class="studio-tabs" role="tablist" aria-label="Настройки букета">
+        <button id="choose-flowers" role="tab" aria-controls="stems-list" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 12C7 12 5 9 5 4c4 0 7 3 7 8 0-5 3-8 7-8 0 5-2 8-7 8ZM9 5Q10 3 12 2q2 1 3 3M12 21c-4 0-7-2-8-6q6 0 8 6Zm0-3q2-5 8-5-2 5-8 5Z"/></svg>
+          Цветы
+        </button>
+        <button id="choose-wrap" role="tab" aria-controls="wrap-panel" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 6-3 5 3 4-2 5 2-8 9 2 4H8l2-4Zm5-2 3-4 7 4M9 17h6M6 9l5 7m7-7-5 7"/></svg>
+          Упаковка
+        </button>
+        <button id="choose-ribbon" role="tab" aria-controls="ribbon-panel" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="8" width="4" height="5" rx="1.5"/><path d="M10 9C4 2 2 4 2 9s3 5 8 3m4-3c6-7 8-5 8 0s-3 5-8 3m-3 1q-1 5-6 6l4 2q3-3 3-8 1 6 4 8l3-2q-5-2-6-6"/></svg>
+          Лента
+        </button>
+      </div>
+      <div class="studio-options">
+        <div id="stems-list" role="tabpanel" aria-labelledby="choose-flowers"></div>
+        <div id="wrap-panel" role="tabpanel" aria-labelledby="choose-wrap" hidden>
+          <div id="wrapping" role="radiogroup" aria-label="Сборка и оформление"></div>
+          <div id="wrap-tone"></div>
+          <p id="trim-note" hidden>Для корзины и бокса флорист подрежет стебли по высоте основы.</p>
+          <p class="finish-hint">Сборка включена в стоимость оформления.</p>
+        </div>
+        <div id="ribbon-panel" role="tabpanel" aria-labelledby="choose-ribbon" hidden>
+          <div id="ribbon" role="radiogroup" aria-label="Лента"></div>
+        </div>
+      </div>
+      <div class="studio-total">
+        <div class="summary-action">
+          <button id="show-mix" aria-haspopup="dialog" aria-label="Состав букета и расчёт цены">
+            <span id="mix-count"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <strong id="mix-price" aria-live="polite" aria-atomic="true">0 ₽</strong>
+        </div>
+        <button class="primary" id="add-mix" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          В корзину
+        </button>
+        <small id="fee-note">Сборка от 200 ₽. Доставка отдельно.</small>
+      </div>
+    </div>
+  </section>
+  <dialog id="mix-review" aria-labelledby="mix-heading">
+    <button type="button" class="close" aria-label="Закрыть состав">×</button>
+    <h2 id="mix-heading">Состав букета</h2>
+    <div id="mix-lines"></div>
+    <div class="row review-total"><span>Итого</span><strong></strong></div>
+    <p>Доставка рассчитывается отдельно.</p>
+    <button class="primary">Вернуться к букету</button>
+  </dialog>
   <section class="catalog wrap" id="catalog">
     <div class="row">
       <h2>Каталог</h2>
       <select id="sort" aria-label="Сортировка">
-        <option value="default">По умолчанию</option>
+        <option value="default">Сортировка</option>
         <option value="asc">Сначала дешевле</option>
         <option value="desc">Сначала дороже</option>
       </select>
@@ -54,31 +134,6 @@
       <button id="clear">Закрыть</button>
     </div>
     <div id="categories" role="group" aria-label="Категории"></div>
-    <section id="builder" hidden aria-label="Собери букет сам">
-      <div id="stems-list"></div>
-      <aside class="recipe">
-        <div class="row"><h3>Ваш букет</h3><button id="reset-mix">Сбросить</button></div>
-        <div class="arrangement">
-          <button type="button" id="magnify" aria-label="Рассмотреть букет крупнее">
-            <canvas width="800" height="620" id="bouquet" role="img"></canvas>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m2 2 6 6"/></svg>
-          </button>
-          <img hidden id="heads" src="assets/heads.png" alt="">
-          <img hidden id="flowers" src="assets/flowers.png" alt="">
-          <img hidden id="bases" src="assets/bases.png" alt="">
-          <img hidden id="trims" src="assets/trims.png" alt="">
-          <small id="sample-label">Пример оформления</small>
-        </div>
-        <label>Сборка и оформление<select id="wrapping"></select></label>
-        <div id="wrap-tone"></div>
-        <label class="ribbon-label">Лента<select id="ribbon"></select></label>
-        <p id="trim-note" hidden>Для корзины и бокса флорист подрежет стебли под высоту основы.</p>
-        <div id="mix-lines"></div>
-        <div class="row mix-total" aria-live="polite"><span id="mix-count"></span><strong id="mix-price"></strong></div>
-        <button class="primary" id="add-mix" disabled>В корзину</button>
-        <small>Доставка рассчитывается отдельно</small>
-      </aside>
-    </section>
     <div id="products"></div>
   </section>
   <section id="delivery">
@@ -91,7 +146,7 @@
 <footer class="wrap"><a href="#top" class="brand">Тёплый сад</a><small>Демонстрационная витрина</small></footer>
 <dialog id="closeup" aria-label="Ваш букет крупным планом">
   <button type="button" class="close" aria-label="Закрыть просмотр">×</button>
-  <canvas width="800" height="620" role="img"></canvas>
+  <canvas width="1440" height="1440" role="img"></canvas>
 </dialog>
 <dialog id="details" aria-labelledby="product-name">
   <button class="close" aria-label="Закрыть карточку">×</button>

@@ -179,174 +179,116 @@ summary { cursor: pointer; font-size: 14px }
 }
 @media(prefers-reduced-motion:reduce) { .scene { transition: none } }
 .category[data-category=mix][aria-pressed=false] { color: var(--wine); background: var(--rose); border-color: #dfc5ca }
-#builder { display: grid; grid-template-columns: 1fr minmax(310px, 30%); gap: 36px; align-items: start }
-#stems-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 16px }
-.stem-card { display: flex; flex-direction: column }
-.specimen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #f7e9d6;
+:root{--wine:#70223d;--paper:#fffcf8;--rose:#fae9e6}
+.wrap{width:min(89%,1440px)}
+header{color:var(--wine);height:82px}
+.brand,.slider button,#menu{display:flex;align-items:center;justify-content:center}
+.brand{gap:9px;white-space:nowrap}
+.brand svg{width:34px;stroke-width:1.7}
+nav{gap:clamp(16px,2.1vw,38px)}
+.tools #open-cart{gap:9px}
+#menu{display:none}
+.hero{background:#fae9e4;color:var(--wine)}
+.hero .wrap{min-height:clamp(470px,39vw,660px);align-items:center}
+.scene{left:43%;background-position:center;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.scene::after{display:none}
+.bloom{background:linear-gradient(110deg,#fae9e4,#f8e2de)}
+.peonies{position:absolute;width:min(49vw,860px);left:47%;top:-5%;transform:translateX(-50%) rotate(10deg);mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)}
+.caption{padding:44px 0 87px 4%;position:relative}
+.kicker{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.17em}
+.kicker:before{content:"";width:40px;height:1px;background:currentColor}
+h1{font-size:clamp(76px,8vw,138px);line-height:.86;letter-spacing:-.055em;margin:21px 0 24px}
+h1 i{padding-left:.32em;color:#a3435d;letter-spacing:-.06em}
+.region{font-size:clamp(16px,1.15vw,19px);color:#57363c}
+.feature,.primary{border-radius:40px;background:var(--wine);color:#fff}
+.feature{margin-top:23px;padding:15px 34px;font-size:16px}
+.feature:hover,.primary:hover,.add:hover{background:#913553;color:white}
+.seal{position:absolute;right:-2%;top:7%;width:clamp(98px,9vw,156px);transform:rotate(16deg);color:var(--wine)}
+.seal svg:first-child{width:100%;display:block;fill:currentColor;stroke:none;font:12px Arial;letter-spacing:1.2px}
+.seal svg:last-child{position:absolute;width:41%;left:29%;top:25%}
+.hero:not(.botanical) .seal{display:none}
+.slider{bottom:21px;left:4%;gap:12px}
+.slider button{width:36px;height:36px;border-radius:50%;border:1px solid #70223d55}
+.slider button:hover{background:#ffffff90}
+.slider svg{width:18px}
+.track{background:#70223d33;width:90px}
+.track div{background:var(--wine)}
+#pause{border:none;margin:0}
+.catalog{padding-top:40px}
+#categories{margin:22px 0 26px}
+.category{padding:10px 21px}
+.category[data-category=mix]:before{content:"✧";margin-right:7px}
+article .photo,#details{border-radius:15px}
+article .photo:hover{filter:brightness(1.04)}
+article h3,article strong{color:var(--wine)}
+article p,.info p{font-size:16px;color:#625255}
+article strong{font-size:17px}
+#products>p{grid-column:1/-1}
+select,#sort{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2L7 8L13 2' stroke='%2370223d' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+#sort{width:174px;color:var(--wine);min-height:42px}
+:focus-visible{outline:3px solid #974263;outline-offset:3px}
+input,textarea,select{border-radius:7px}
+@media(max-width:1100px){
+ #menu{display:flex;width:40px;height:44px}
+ nav{display:none;position:absolute;top:100%;left:0;z-index:4;background:var(--paper);padding:20px 28px;box-shadow:0 10px 22px #60213518;border-radius:0 0 14px 14px}
+ #menu[aria-expanded=true]+nav{display:grid;gap:20px}
+ .caption{padding-left:0}.slider{left:0}
+ .peonies{width:56vw;left:54%;top:0}
+ .seal{right:-4%;top:3%;width:85px}
+ .region{max-width:280px}
 }
-.stem-image {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  height: 100%;
-  aspect-ratio: 1 / 2;
-  background-size: 400% 300%;
-  background-position: var(--column) var(--row);
-  transform: translateY(var(--offset));
-  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent),
-    linear-gradient(transparent, black 4% 97%, transparent);
-  mask-composite: intersect;
+@media(max-width:800px){
+ .cart-label,.seal{display:none}
+ .peonies{width:62vw;left:60%}
 }
-.specimen:has(.garden-stems) { background: #f9eddd }
-.spring-stems { background-image: url('assets/stems-a.png') }
-.garden-stems { background-image: url('assets/stems-b.png') }
-.measure {
-  position: absolute;
-  left: 5%;
-  bottom: 5%;
-  top: calc(5% + var(--offset));
-  font-size: clamp(10px, 1vw, 13px);
-  color: #765b56;
-  white-space: nowrap;
+@media(max-width:700px){
+ header{height:64px}
+ header .brand{order:0;position:absolute;left:47%;transform:translateX(-50%);font-size:clamp(23px,6vw,30px);gap:4px}
+ .brand svg{width:24px}
+ #menu{justify-content:start}
+ .tools{gap:12px}
+ .tools svg{width:20px}
+ #cart-count{position:absolute;right:-8px;top:7px;width:16px;line-height:16px;font-size:12px}
+ .hero .wrap{min-height:430px}
+ .scene{left:0;mask-image:linear-gradient(90deg,transparent 8%,#0006 49%,black 85%)}
+ .bloom{mask-image:none}
+ .peonies{width:clamp(350px,82vw,470px);left:94%;top:1%;transform:translateX(-50%) rotate(5deg);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+ .caption{padding:42px 0 84px}
+ .kicker{font-size:12px;gap:8px;letter-spacing:.1em}
+ .kicker:before{width:20px}
+ h1{font-size:clamp(53px,14vw,74px);margin:22px 0}
+ h1 i{padding:0}
+ .region{max-width:51vw;text-wrap:balance}
+ .feature{padding:13px 21px;font-size:15px}
+ .slider{gap:8px;bottom:19px}
+ .track{width:50px}
+ .catalog{padding-top:28px}
+ .catalog>.row{gap:4px}
+ #sort{width:145px;font-size:13px;padding-right:22px;background-position:right 3px center}
+ h2{font-size:36px}
+ #categories{gap:7px;margin:16px 0 20px}
+ .category{padding:9px 13px;font-size:14px}
+ article p{font-size:14px}
+ article .photo{border-radius:10px}
+ footer .brand{font-size:23px}
+ footer small{font-size:12px}
 }
-.measure::after {
-  content: "";
-  position: absolute;
-  inset: 1.7em auto 0 0;
-  width: 6px;
-  border-block: 1px solid;
-  border-left: 1px solid;
+@media(max-width:380px){
+ .peonies{left:103%}
+ .brand svg{display:none}
+ header .brand{left:44%}
+ .category{padding:8px 10px}
+ article h3{font-size:20px}
+ .add{font-size:13px;padding:8px 3px}
 }
-.hero .wrap { min-height: clamp(510px, 48vw, 780px) }
-.botanical, .bloom { background: #fbf7ed; color: #42362e }
-body:has(.botanical) header { background: #fbf7ed; box-shadow: 0 0 0 100vmax #fbf7ed; clip-path: inset(0 -100vmax) }
-.bloom::after { display: none }
-.peonies {
-  display: block;
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  height: 99%;
-  width: min(38vw, 616px);
-  object-fit: contain;
-  object-position: center bottom;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(90deg, transparent, black 4% 96%, transparent);
+.seal{background:#fffcf8;border-radius:50%;padding:5px;box-shadow:0 0 0 1px #70223d20}
+@media(min-width:701px) and (max-width:910px){
+ #categories{gap:6px}
+ .category{padding:10px 11px}
 }
-.botanical .caption { padding: 0; margin-top: 8%; width: 24% }
-.botanical .kicker { color: #785d50; font-size: 10px; letter-spacing: .2em }
-.botanical h1 {
-  font-size: clamp(40px,4vw,76px);
-  letter-spacing: -.045em;
-  margin: 14px 0 16px;
-  line-height: 1.03;
-}
-.botanical h1 i { display: inline; padding-left: 0 }
-.bloom-note, .florist-note { display: none }
-.botanical .bloom-note, .botanical .florist-note {
-  display: block;
-  font-size: clamp(14px,1.13vw,18px);
-  line-height: 1.5;
-  text-wrap: pretty;
-  max-width: 27ch;
-  color: #5e5046;
-}
-.florist-note { position: absolute; right: 0; top: 27%; width: 22% }
-.florist-note h2 { font-size: clamp(23px,2.1vw,39px); font-style: italic; margin-bottom: 10px; color: #49352c }
-.botanical .feature {
-  position: absolute;
-  bottom: 9%;
-  right: 2%;
-  background: transparent;
-  color: inherit;
-  border: 1px solid;
-  border-radius: 40px;
-  white-space: nowrap;
-}
-.botanical .feature:hover { background: #efe4d6 }
-.botanical .slider { bottom: 8% }
-.botanical .track { background: #d7c8bc }
-.botanical .track div { background: currentColor }
-@keyframes arrive {
-  from { opacity: 0; transform: translate(-50%, 9%) }
-  to { opacity: 1; transform: translate(-50%, 0) }
-}
-@keyframes appear {
-  from { opacity: 0; translate: 0 10px; filter: blur(4px) }
-  to { opacity: 1; translate: 0 0; filter: blur(0) }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stem-image { transition: transform .5s ease }
-  .measure { transition: top .5s ease }
-  .botanical .peonies { animation: arrive 1.45s cubic-bezier(.18,.72,.24,1) both }
-  .botanical .caption > *, .botanical .florist-note { animation: appear .9s .44s ease-out both }
-  .botanical .florist-note { animation-delay: .65s }
-  .botanical .feature { animation-delay: .8s }
-  .botanical.paused .peonies { animation-play-state: paused }
-}
-@media (max-width: 900px) {
-  .hero .wrap { min-height: clamp(530px,75svh,730px) }
-  .hero { margin: 0 3%; border-radius: 24px }
-  .botanical { background: #efe5d5 }
-  .bloom { background: #efe5d5 }
-  .peonies { height: 100%; width: 100%; object-fit: cover; object-position: 50% 26%; mask-image: none }
-  .bloom::after { display: block; background: linear-gradient(transparent 52%, #29150c70 100%) }
-  .botanical .wrap { justify-content: center; align-items: flex-end; text-align: center }
-  .botanical .caption { width: 100%; margin: 0 0 80px; color: white }
-  .botanical h1 { font-size: clamp(39px,9vw,64px); margin-bottom: 20px; text-shadow: 0 1px 12px #35181680 }
-  .botanical .feature { position: static; margin: auto; color: white; background: #4b382edb; border-color: #ffffff70 }
-  .botanical .feature:hover { background: #49352c }
-  .botanical .bloom-note, .botanical .florist-note, .botanical .kicker { display: none }
-  .botanical .slider { color: white; bottom: 16px }
-  .hero:not(.botanical) h1 { font-size: 60px; margin: 12px 0 22px }
-}
-
-.arrangement { margin: 14px 0; background: #fffaf5; border-radius: 6px; overflow: hidden }
-#bouquet { display: block; width: 100%; height: auto }
-#magnify { position: relative; display: block; width: 100%; cursor: zoom-in }
-#magnify svg { position: absolute; bottom: 10px; right: 10px; padding: 7px; width: 33px; background: var(--paper); border-radius: 50% }
-#closeup { width: min(94%,800px,120dvh); border-radius: 8px }
-#closeup canvas { display: block; width: 100% }
-.arrangement #sample-label { margin: 7px 0; color: #765b56; font-size: 12px }
-.stem-card h3 { font-size: 23px }
-.stem-card p { color: #705f63; font-size: 14px; margin: auto 0 12px }
-.stem-card .stem-picker div { width: 100%; justify-content: space-between }
-.stem-card .stem-picker input { text-align: center; padding: 6px 0; width: 44%; border: none; background: transparent }
-.stem-card.selected .stem-picker div { border-color: var(--wine); background: var(--rose) }
-.recipe { position: sticky; top: 16px; background: #f6eeeb; padding: 24px; color: var(--wine) }
-.recipe h3 { margin: 0; font-size: 31px }
-.recipe label, #mix-lines { color: #493439; font-size: 14px }
-#reset-mix { font-size: 13px; text-decoration: underline; text-underline-offset: 4px }
-#mix-lines { margin: 18px 0; padding: 12px 0; border-block: 1px solid #ddcdca }
-#mix-lines .row { padding: 5px 0; gap: 6px }
-#mix-lines span:last-child { white-space: nowrap }
-#builder select { width: 100%; min-width: 0; padding: 10px 5px; border: 1px solid #ddcdca; background: var(--paper); font-size: 14px }
-.stem-card label, .tone-label, #trim-note { font-size: 13px; color: #705f63 }
-.stem-card label { gap: 5px; margin-bottom: 12px }
-.tones { display: flex; gap: 8px; padding: 8px 3px 14px; flex-wrap: wrap }
-.tones input { appearance: none; margin: 0; width: 25px; height: 25px; border-radius: 50%; padding: 0; cursor: pointer; background: var(--tone); border: 1px solid #37182622 }
-.tones input:checked { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--wine) }
-.tones input:focus-visible { outline-offset: 5px }
-#wrap-tone, .ribbon-label, #trim-note { margin-top: 12px }
-#wrap-tone .tones { padding-bottom: 2px }
-.recipe { max-height: calc(100dvh - 32px); overflow-y: auto }
-@media(max-width:740px) { .recipe { max-height: none; overflow: visible } }
-.mix-total { margin: 18px 0 }
-.mix-total strong { font: 29px var(--serif) }
-.recipe small { display: block; margin-top: 10px; text-align: center }
-#add-mix:disabled { opacity: .45; cursor: default }
-@media(max-width:1040px) {
-  #builder { gap: 20px }
-  #stems-list { grid-template-columns: repeat(2,minmax(0,1fr)) }
-}
-@media(max-width:740px) {
-  #builder { grid-template-columns: minmax(0,1fr) }
-  .recipe { position: static; padding: 20px }
-  .stem-card h3 { font-size: 20px }
-  #stems-list { gap: 20px 12px }
+@media(max-width:700px){
+ .scene{mask-image:linear-gradient(90deg,transparent 28%,#0002 48%,black 85%)}
+ .bloom{mask-image:linear-gradient(105deg,transparent 32%,#000 65%),linear-gradient(0deg,transparent,black 22%);mask-composite:intersect}
+ .slider button{background:#fbeae6c9}
+ #pause{border-radius:50%}
 }
